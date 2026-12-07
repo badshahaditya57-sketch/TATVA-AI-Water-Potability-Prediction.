@@ -1,0 +1,800 @@
+{
+  "project": "TATVA AI",
+  "version": "1.0.0",
+  "created_utc": "2026-12-07T11:09:07+00:00",
+  "positive_class": {
+    "value": 1,
+    "name": "Potable"
+  },
+  "target": "Potability",
+  "features": [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "feature_reference": {
+    "ph": {
+      "label": "pH",
+      "unit": "pH units (0-14)",
+      "description": "Acidity or alkalinity of the water on a 0-14 scale.",
+      "min": 0.0,
+      "max": 13.999999999999998,
+      "p01": 3.406796621104784,
+      "p05": 4.487970742448585,
+      "median": 7.036752103833548,
+      "p95": 9.789818577392646,
+      "p99": 10.895339401159859,
+      "mean": 7.080794504276835,
+      "std": 1.5943195187088104,
+      "missing_count": 491,
+      "train_median_used_for_imputation": 7.035036795196814,
+      "median_non_potable": 7.035455515887571,
+      "median_potable": 7.036752103833548
+    },
+    "Hardness": {
+      "label": "Hardness",
+      "unit": "mg/L",
+      "description": "Dissolved calcium and magnesium salts; the water's capacity to precipitate soap.",
+      "min": 47.432,
+      "max": 323.124,
+      "p01": 114.23636579883768,
+      "p05": 141.763280729951,
+      "median": 196.96762686363076,
+      "p95": 249.60976890352376,
+      "p99": 278.062602333034,
+      "mean": 196.36949601730151,
+      "std": 32.879761476294156,
+      "missing_count": 0,
+      "train_median_used_for_imputation": 196.92806093779086,
+      "median_non_potable": 197.12342321605394,
+      "median_potable": 196.6329070886398
+    },
+    "Solids": {
+      "label": "Total Dissolved Solids",
+      "unit": "ppm",
+      "description": "Total dissolved minerals and salts in the water (TDS).",
+      "min": 320.942611274359,
+      "max": 61227.19600771213,
+      "p01": 5416.238724468493,
+      "p05": 9545.812579059875,
+      "median": 20927.833606520187,
+      "p95": 38474.99024937107,
+      "p99": 45974.10648980326,
+      "mean": 22014.092526077104,
+      "std": 8768.570827785927,
+      "missing_count": 0,
+      "train_median_used_for_imputation": 20866.335842223954,
+      "median_non_potable": 20809.618279605398,
+      "median_potable": 21199.38661404485
+    },
+    "Chloramines": {
+      "label": "Chloramines",
+      "unit": "ppm",
+      "description": "Chlorine-ammonia disinfectant commonly used in public water treatment.",
+      "min": 0.3520000000000003,
+      "max": 13.127000000000002,
+      "p01": 3.2030819022911725,
+      "p05": 4.50305371043878,
+      "median": 7.130298973883081,
+      "p95": 9.753100545849188,
+      "p99": 10.967152881398318,
+      "mean": 7.122276793425786,
+      "std": 1.5830848890397096,
+      "missing_count": 0,
+      "train_median_used_for_imputation": 7.118161983426347,
+      "median_non_potable": 7.090333864655992,
+      "median_potable": 7.215163009948823
+    },
+    "Sulfate": {
+      "label": "Sulfate",
+      "unit": "mg/L",
+      "description": "Naturally occurring dissolved sulfate; also introduced by industrial discharge.",
+      "min": 129.00000000000003,
+      "max": 481.0306423059972,
+      "p01": 232.4993381817557,
+      "p05": 266.6162316716072,
+      "median": 333.073545745888,
+      "p95": 403.0701898128301,
+      "p99": 434.02199054504706,
+      "mean": 333.77577661081347,
+      "std": 41.4168404616727,
+      "missing_count": 781,
+      "train_median_used_for_imputation": 333.073545745888,
+      "median_non_potable": 333.38942610169323,
+      "median_potable": 331.8381671295742
+    },
+    "Conductivity": {
+      "label": "Conductivity",
+      "unit": "uS/cm",
+      "description": "Ability of the water to conduct electricity; rises with dissolved ions.",
+      "min": 181.483753985146,
+      "max": 753.3426195583046,
+      "p01": 269.4229472311401,
+      "p05": 300.10946569295197,
+      "median": 421.8849682800544,
+      "p95": 566.3493198347671,
+      "p99": 617.6265581538769,
+      "mean": 426.20511068255325,
+      "std": 80.8240640511118,
+      "missing_count": 0,
+      "train_median_used_for_imputation": 424.94133573042495,
+      "median_non_potable": 422.2293312022622,
+      "median_potable": 420.71272912166967
+    },
+    "Organic_carbon": {
+      "label": "Organic Carbon",
+      "unit": "ppm",
+      "description": "Total organic carbon from decaying matter and synthetic sources.",
+      "min": 2.1999999999999886,
+      "max": 28.30000000000001,
+      "p01": 6.452487037954768,
+      "p05": 8.81536170240254,
+      "median": 14.218337937208588,
+      "p95": 19.637254449520857,
+      "p99": 22.090048927593102,
+      "mean": 14.284970247677318,
+      "std": 3.308161999126874,
+      "missing_count": 0,
+      "train_median_used_for_imputation": 14.214779561341032,
+      "median_non_potable": 14.293507768607896,
+      "median_potable": 14.162808700391992
+    },
+    "Trihalomethanes": {
+      "label": "Trihalomethanes",
+      "unit": "ug/L",
+      "description": "Disinfection by-products formed when chlorine reacts with organic matter.",
+      "min": 0.7379999999999995,
+      "max": 124.0,
+      "p01": 27.759075245154605,
+      "p05": 39.55292835066931,
+      "median": 66.62248509808484,
+      "p95": 92.12405946695995,
+      "p99": 104.7392305112097,
+      "mean": 66.39629294676803,
+      "std": 16.175008422218657,
+      "missing_count": 162,
+      "train_median_used_for_imputation": 66.56570894421057,
+      "median_non_potable": 66.54219804427565,
+      "median_potable": 66.6782137100115
+    },
+    "Turbidity": {
+      "label": "Turbidity",
+      "unit": "NTU",
+      "description": "Cloudiness caused by suspended particles.",
+      "min": 1.45,
+      "max": 6.739,
+      "p01": 2.1614141449375825,
+      "p05": 2.6842792341297113,
+      "median": 3.955027562993039,
+      "p95": 5.2209245250355805,
+      "p99": 5.741639726505603,
+      "mean": 3.966786169791058,
+      "std": 0.7803824084854124,
+      "missing_count": 0,
+      "train_median_used_for_imputation": 3.9696018473949692,
+      "median_non_potable": 3.9480762530520357,
+      "median_potable": 3.958576217567654
+    }
+  },
+  "dataset": {
+    "file": "data/water_potability.csv",
+    "sha256": "904004bde729bfe3d2e195f46343bceead09e32a0eb95bb8184e7e20e029b2bf",
+    "rows": 3276,
+    "n_features": 9,
+    "class_counts": {
+      "non_potable": 1998,
+      "potable": 1278
+    },
+    "missing_counts": {
+      "ph": 491,
+      "Sulfate": 781,
+      "Trihalomethanes": 162
+    },
+    "rows_with_any_missing": 1265,
+    "duplicate_rows": 0,
+    "majority_class_share": 0.6098901098901099
+  },
+  "split": {
+    "test_size": 0.2,
+    "stratified": true,
+    "seed": 42,
+    "train_rows": 2620,
+    "test_rows": 656,
+    "train_file": "data/processed/train.csv",
+    "test_file": "data/processed/test.csv"
+  },
+  "cross_validation": {
+    "folds": 5,
+    "scoring_for_tuning": "f1 (positive class = Potable)",
+    "shuffle_seed": 42
+  },
+  "preprocessing": "Median imputation (fit on training data) inside each pipeline; StandardScaler for Logistic Regression only; class_weight='balanced'.",
+  "selected_model": "random_forest",
+  "selection_criterion": "highest mean cross-validated F1 on the training set (test set not used for selection)",
+  "models": {
+    "logistic_regression": {
+      "display_name": "Logistic Regression",
+      "file": "models/logistic_regression.joblib",
+      "sha256": "dc7a8622e2248e933c6cf6401639f64dbcf617032040294781ae97e7da4e1622",
+      "bytes": 1488,
+      "best_params": {
+        "C": 0.001
+      },
+      "cv": {
+        "accuracy": {
+          "mean": 0.4965648854961833,
+          "std": 0.018596836206228737
+        },
+        "precision": {
+          "mean": 0.38097638943397205,
+          "std": 0.02066231410108945
+        },
+        "recall": {
+          "mean": 0.4677905308464849,
+          "std": 0.04777887875498983
+        },
+        "f1": {
+          "mean": 0.41950084023466,
+          "std": 0.02969774773768378
+        },
+        "roc_auc": {
+          "mean": 0.4759901082823985,
+          "std": 0.016909453921067068
+        }
+      },
+      "test": {
+        "accuracy": 0.5457317073170732,
+        "precision": 0.4351851851851852,
+        "recall": 0.55078125,
+        "f1": 0.4862068965517241,
+        "balanced_accuracy": 0.546640625,
+        "roc_auc": 0.551982421875,
+        "pr_auc": 0.4908342782608293,
+        "mcc": 0.09101286557478491,
+        "brier": 0.24940261372216507
+      },
+      "train": {
+        "accuracy": 0.5187022900763358,
+        "precision": 0.4046288906624102,
+        "recall": 0.49608610567514677,
+        "f1": 0.44571428571428573,
+        "balanced_accuracy": 0.5146262818738687,
+        "roc_auc": 0.5122921509029144,
+        "pr_auc": 0.4447409218865393,
+        "mcc": 0.02856393111457609,
+        "brier": 0.24975003897084602
+      },
+      "test_bootstrap_95ci": {
+        "accuracy": [
+          0.5091463414634146,
+          0.5838414634146342
+        ],
+        "precision": [
+          0.3839001797663038,
+          0.48643607101562775
+        ],
+        "recall": [
+          0.4900378406054497,
+          0.6111160188457009
+        ],
+        "f1": [
+          0.43714805239082877,
+          0.5342024981918834
+        ]
+      },
+      "confusion_matrix_test": {
+        "labels": [
+          "Non-potable",
+          "Potable"
+        ],
+        "matrix": [
+          [
+            217,
+            183
+          ],
+          [
+            115,
+            141
+          ]
+        ],
+        "tn": 217,
+        "fp": 183,
+        "fn": 115,
+        "tp": 141
+      },
+      "permutation_importance_test_f1": {
+        "ph": {
+          "mean": 0.001451,
+          "std": 0.009712
+        },
+        "Hardness": {
+          "mean": 0.003378,
+          "std": 0.003199
+        },
+        "Solids": {
+          "mean": 0.017007,
+          "std": 0.014717
+        },
+        "Chloramines": {
+          "mean": 0.016071,
+          "std": 0.010505
+        },
+        "Sulfate": {
+          "mean": 0.019454,
+          "std": 0.008998
+        },
+        "Conductivity": {
+          "mean": 0.000834,
+          "std": 0.006878
+        },
+        "Organic_carbon": {
+          "mean": 0.023405,
+          "std": 0.010897
+        },
+        "Trihalomethanes": {
+          "mean": 0.004251,
+          "std": 0.005545
+        },
+        "Turbidity": {
+          "mean": 0.002815,
+          "std": 0.003136
+        }
+      },
+      "standardised_coefficients": {
+        "ph": 0.008884061924478054,
+        "Hardness": -0.001619114328896343,
+        "Solids": 0.02236031461131488,
+        "Chloramines": 0.015181581050944262,
+        "Sulfate": -0.008400948293066651,
+        "Conductivity": 0.002196705991149926,
+        "Organic_carbon": -0.010835478323130518,
+        "Trihalomethanes": 0.003156264572743429,
+        "Turbidity": 0.0010919659960507218
+      }
+    },
+    "decision_tree": {
+      "display_name": "Decision Tree",
+      "file": "models/decision_tree.joblib",
+      "sha256": "c45b6ec21d1f1e2ba0d0faf8f5e3552a2948282053ab7f7aa440cef886610d03",
+      "bytes": 13199,
+      "best_params": {
+        "criterion": "gini",
+        "max_depth": null,
+        "min_samples_leaf": 10
+      },
+      "cv": {
+        "accuracy": {
+          "mean": 0.5958015267175573,
+          "std": 0.02412141268599231
+        },
+        "precision": {
+          "mean": 0.48439292240538123,
+          "std": 0.025476550549638474
+        },
+        "recall": {
+          "mean": 0.5978335724533717,
+          "std": 0.05744200388143883
+        },
+        "f1": {
+          "mean": 0.5348184433829051,
+          "std": 0.03770223010573491
+        },
+        "roc_auc": {
+          "mean": 0.620764206723958,
+          "std": 0.025324601352455227
+        }
+      },
+      "test": {
+        "accuracy": 0.600609756097561,
+        "precision": 0.4901315789473684,
+        "recall": 0.58203125,
+        "f1": 0.5321428571428571,
+        "balanced_accuracy": 0.597265625,
+        "roc_auc": 0.6297460937499999,
+        "pr_auc": 0.523856117906185,
+        "mcc": 0.19029668909857048,
+        "brier": 0.28498559205069923
+      },
+      "train": {
+        "accuracy": 0.7977099236641222,
+        "precision": 0.705,
+        "recall": 0.8277886497064579,
+        "f1": 0.7614761476147615,
+        "balanced_accuracy": 0.8031308705353316,
+        "roc_auc": 0.8936620261628405,
+        "pr_auc": 0.841835661817238,
+        "mcc": 0.5935252540146051,
+        "brier": 0.13458284502311904
+      },
+      "test_bootstrap_95ci": {
+        "accuracy": [
+          0.5640243902439024,
+          0.6371951219512195
+        ],
+        "precision": [
+          0.43478260869565216,
+          0.5463997788320907
+        ],
+        "recall": [
+          0.5204270702221702,
+          0.6411501891676622
+        ],
+        "f1": [
+          0.4801407942238267,
+          0.5797649874746402
+        ]
+      },
+      "confusion_matrix_test": {
+        "labels": [
+          "Non-potable",
+          "Potable"
+        ],
+        "matrix": [
+          [
+            245,
+            155
+          ],
+          [
+            107,
+            149
+          ]
+        ],
+        "tn": 245,
+        "fp": 155,
+        "fn": 107,
+        "tp": 149
+      },
+      "permutation_importance_test_f1": {
+        "ph": {
+          "mean": 0.051981,
+          "std": 0.018599
+        },
+        "Hardness": {
+          "mean": 0.032273,
+          "std": 0.012801
+        },
+        "Solids": {
+          "mean": 0.016349,
+          "std": 0.00713
+        },
+        "Chloramines": {
+          "mean": 0.028064,
+          "std": 0.014691
+        },
+        "Sulfate": {
+          "mean": 0.083579,
+          "std": 0.0223
+        },
+        "Conductivity": {
+          "mean": -0.001652,
+          "std": 0.008231
+        },
+        "Organic_carbon": {
+          "mean": 0.008089,
+          "std": 0.005406
+        },
+        "Trihalomethanes": {
+          "mean": 0.008665,
+          "std": 0.007056
+        },
+        "Turbidity": {
+          "mean": 0.001628,
+          "std": 0.009912
+        }
+      },
+      "impurity_importance": {
+        "ph": 0.20160454827553184,
+        "Hardness": 0.14078811463312446,
+        "Solids": 0.08150835037777,
+        "Chloramines": 0.14243644386403176,
+        "Sulfate": 0.13323908014432154,
+        "Conductivity": 0.08252740178958459,
+        "Organic_carbon": 0.05925681117043814,
+        "Trihalomethanes": 0.08380021440387501,
+        "Turbidity": 0.07483903534132273
+      }
+    },
+    "random_forest": {
+      "display_name": "Random Forest",
+      "file": "models/random_forest.joblib",
+      "sha256": "09e192a1079ee57713a65adaf08e3f9673ebcf2c3afd83b71b81e9af7304621e",
+      "bytes": 2915155,
+      "best_params": {
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 5
+      },
+      "cv": {
+        "accuracy": {
+          "mean": 0.6591603053435114,
+          "std": 0.0169235108987751
+        },
+        "precision": {
+          "mean": 0.5662862573837099,
+          "std": 0.018626510433969984
+        },
+        "recall": {
+          "mean": 0.5312577714012434,
+          "std": 0.057178823146921846
+        },
+        "f1": {
+          "mean": 0.5473453748784531,
+          "std": 0.03768797754598449
+        },
+        "roc_auc": {
+          "mean": 0.6880067754269306,
+          "std": 0.013963015767142255
+        }
+      },
+      "test": {
+        "accuracy": 0.6509146341463414,
+        "precision": 0.5616438356164384,
+        "recall": 0.48046875,
+        "f1": 0.5178947368421053,
+        "balanced_accuracy": 0.620234375,
+        "roc_auc": 0.66421875,
+        "pr_auc": 0.6016963571760141,
+        "mcc": 0.24874012501312004,
+        "brier": 0.22061729695267907
+      },
+      "train": {
+        "accuracy": 0.98206106870229,
+        "precision": 0.9620853080568721,
+        "recall": 0.9931506849315068,
+        "f1": 0.9773712084737602,
+        "balanced_accuracy": 0.9840596979100589,
+        "roc_auc": 0.9980044772207921,
+        "pr_auc": 0.9962273905221795,
+        "mcc": 0.962851598463935,
+        "brier": 0.10301558268694255
+      },
+      "test_bootstrap_95ci": {
+        "accuracy": [
+          0.614329268292683,
+          0.6890243902439024
+        ],
+        "precision": [
+          0.49568776467029646,
+          0.628695207561771
+        ],
+        "recall": [
+          0.41922717842323654,
+          0.5421782876185592
+        ],
+        "f1": [
+          0.46246785449861777,
+          0.5720250521920668
+        ]
+      },
+      "confusion_matrix_test": {
+        "labels": [
+          "Non-potable",
+          "Potable"
+        ],
+        "matrix": [
+          [
+            304,
+            96
+          ],
+          [
+            133,
+            123
+          ]
+        ],
+        "tn": 304,
+        "fp": 96,
+        "fn": 133,
+        "tp": 123
+      },
+      "permutation_importance_test_f1": {
+        "ph": {
+          "mean": 0.064631,
+          "std": 0.015685
+        },
+        "Hardness": {
+          "mean": 0.029155,
+          "std": 0.014169
+        },
+        "Solids": {
+          "mean": 0.046964,
+          "std": 0.013418
+        },
+        "Chloramines": {
+          "mean": 0.022574,
+          "std": 0.0126
+        },
+        "Sulfate": {
+          "mean": 0.099846,
+          "std": 0.022959
+        },
+        "Conductivity": {
+          "mean": -0.000513,
+          "std": 0.011462
+        },
+        "Organic_carbon": {
+          "mean": 0.000881,
+          "std": 0.007013
+        },
+        "Trihalomethanes": {
+          "mean": 0.003919,
+          "std": 0.009472
+        },
+        "Turbidity": {
+          "mean": -0.005215,
+          "std": 0.008264
+        }
+      },
+      "impurity_importance": {
+        "ph": 0.14384605468557687,
+        "Hardness": 0.1247293486115754,
+        "Solids": 0.11291096609124655,
+        "Chloramines": 0.11699816731189495,
+        "Sulfate": 0.1371753831245571,
+        "Conductivity": 0.09495238397551385,
+        "Organic_carbon": 0.0904171545467193,
+        "Trihalomethanes": 0.0881885109298215,
+        "Turbidity": 0.09078203072309445
+      }
+    }
+  },
+  "baselines_test": {
+    "Majority-class baseline (always Non-potable)": {
+      "accuracy": 0.6097560975609756,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5,
+      "pr_auc": 0.3902439024390244,
+      "mcc": 0.0,
+      "brier": 0.3902439024390244
+    },
+    "Random baseline (class-prior guessing)": {
+      "accuracy": 0.5076219512195121,
+      "precision": 0.3716475095785441,
+      "recall": 0.37890625,
+      "f1": 0.37524177949709864,
+      "balanced_accuracy": 0.484453125,
+      "roc_auc": 0.48445312500000004,
+      "pr_auc": 0.38319761295673305,
+      "mcc": -0.030988765762329507,
+      "brier": 0.4923780487804878
+    }
+  },
+  "default_hyperparameter_models_test": {
+    "Logistic Regression (default)": {
+      "accuracy": 0.524390243902439,
+      "precision": 0.4146341463414634,
+      "recall": 0.53125,
+      "f1": 0.4657534246575342,
+      "balanced_accuracy": 0.525625,
+      "roc_auc": 0.5474316406249999,
+      "pr_auc": 0.4840739287532244,
+      "mcc": 0.05,
+      "brier": 0.24881415290875605
+    },
+    "Decision Tree (default)": {
+      "accuracy": 0.5945121951219512,
+      "precision": 0.4796747967479675,
+      "recall": 0.4609375,
+      "f1": 0.4701195219123506,
+      "balanced_accuracy": 0.5704687500000001,
+      "roc_auc": 0.57046875,
+      "pr_auc": 0.4314659552845529,
+      "mcc": 0.14200938936093863,
+      "brier": 0.4054878048780488
+    },
+    "Random Forest (default)": {
+      "accuracy": 0.649390243902439,
+      "precision": 0.5691489361702128,
+      "recall": 0.41796875,
+      "f1": 0.481981981981982,
+      "balanced_accuracy": 0.6077343749999999,
+      "roc_auc": 0.659677734375,
+      "pr_auc": 0.5931592549402871,
+      "mcc": 0.23245153550260653,
+      "brier": 0.21838036924119242
+    }
+  },
+  "sensitivity_imputation": {
+    "test_by_row_completeness": {
+      "Logistic Regression | complete rows": {
+        "rows": 404.0,
+        "majority-class accuracy": 0.599009900990099,
+        "accuracy": 0.5594059405940595,
+        "roc_auc": 0.5424956637077849
+      },
+      "Logistic Regression | rows with imputed values": {
+        "rows": 252.0,
+        "majority-class accuracy": 0.626984126984127,
+        "accuracy": 0.5238095238095238,
+        "roc_auc": 0.5663210342041476
+      },
+      "Decision Tree | complete rows": {
+        "rows": 404.0,
+        "majority-class accuracy": 0.599009900990099,
+        "accuracy": 0.6485148514851485,
+        "roc_auc": 0.6907841036628914
+      },
+      "Decision Tree | rows with imputed values": {
+        "rows": 252.0,
+        "majority-class accuracy": 0.626984126984127,
+        "accuracy": 0.5238095238095238,
+        "roc_auc": 0.5300969566388366
+      },
+      "Random Forest | complete rows": {
+        "rows": 404.0,
+        "majority-class accuracy": 0.599009900990099,
+        "accuracy": 0.6831683168316832,
+        "roc_auc": 0.7174523007856342
+      },
+      "Random Forest | rows with imputed values": {
+        "rows": 252.0,
+        "majority-class accuracy": 0.626984126984127,
+        "accuracy": 0.5992063492063492,
+        "roc_auc": 0.5676003231887962
+      }
+    },
+    "complete_case_retrain_test": {
+      "Logistic Regression": {
+        "accuracy": 0.5074257425742574,
+        "precision": 0.40703517587939697,
+        "recall": 0.5,
+        "f1": 0.4487534626038781,
+        "balanced_accuracy": 0.506198347107438,
+        "roc_auc": 0.49051117232935415,
+        "pr_auc": 0.419665664902306,
+        "mcc": 0.0121525554194051,
+        "brier": 0.2503188220105125
+      },
+      "Decision Tree": {
+        "accuracy": 0.6163366336633663,
+        "precision": 0.518918918918919,
+        "recall": 0.5925925925925926,
+        "f1": 0.553314121037464,
+        "balanced_accuracy": 0.6124119987756351,
+        "roc_auc": 0.6429828588919498,
+        "pr_auc": 0.5174017560135702,
+        "mcc": 0.22115661512176482,
+        "brier": 0.2806481610677338
+      },
+      "Random Forest": {
+        "accuracy": 0.6460396039603961,
+        "precision": 0.5693430656934306,
+        "recall": 0.48148148148148145,
+        "f1": 0.5217391304347826,
+        "balanced_accuracy": 0.6188399142944597,
+        "roc_auc": 0.6955157636975818,
+        "pr_auc": 0.6290241633953277,
+        "mcc": 0.24606032970047687,
+        "brier": 0.2148801769019748
+      }
+    },
+    "complete_case_random_forest_permutation_f1": {
+      "Sulfate": 0.09619711518455963,
+      "ph": 0.05895339227319181,
+      "Chloramines": 0.012300932898761302,
+      "Solids": 0.0027356029892267346,
+      "Hardness": -0.01031104336001718,
+      "Conductivity": -0.011689455503619583,
+      "Trihalomethanes": -0.018014267592491133,
+      "Organic_carbon": -0.020521891092519978,
+      "Turbidity": -0.028723579494764933
+    },
+    "n_complete_train_rows": 1607,
+    "n_complete_test_rows": 404
+  },
+  "environment": {
+    "python": "3.12.3",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  },
+  "disclaimer": "Screening/educational model trained on a limited public dataset. Not a substitute for laboratory water testing."
+}

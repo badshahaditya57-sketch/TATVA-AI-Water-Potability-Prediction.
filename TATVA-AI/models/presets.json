@@ -1,0 +1,97 @@
+[
+  {
+    "id": "confident_potable",
+    "row_id": 1099,
+    "actual_label": 1,
+    "actual_label_name": "Potable",
+    "split": "test",
+    "values": {
+      "ph": 7.269652252805362,
+      "Hardness": 155.15752028729122,
+      "Solids": 31161.36838769933,
+      "Chloramines": 3.18118329063755,
+      "Sulfate": 244.7951979260926,
+      "Conductivity": 506.0101352324282,
+      "Organic_carbon": 17.385514977402067,
+      "Trihalomethanes": 73.11505279347217,
+      "Turbidity": 3.789236756581051
+    },
+    "random_forest_probability_at_training_time": 0.9099825267325268
+  },
+  {
+    "id": "confident_non_potable",
+    "row_id": 1408,
+    "actual_label": 0,
+    "actual_label_name": "Non-potable",
+    "split": "test",
+    "values": {
+      "ph": 9.228581629853338,
+      "Hardness": 180.9446965386138,
+      "Solids": 10345.399314574135,
+      "Chloramines": 6.05698914296931,
+      "Sulfate": null,
+      "Conductivity": 397.04312971906126,
+      "Organic_carbon": 18.21546443287116,
+      "Trihalomethanes": 53.97673372777092,
+      "Turbidity": 3.839185400473665
+    },
+    "random_forest_probability_at_training_time": 0.17810538698773995
+  },
+  {
+    "id": "borderline",
+    "row_id": 2200,
+    "actual_label": 0,
+    "actual_label_name": "Non-potable",
+    "split": "test",
+    "values": {
+      "ph": null,
+      "Hardness": 188.39502336670628,
+      "Solids": 21875.21639673696,
+      "Chloramines": 7.141372233093124,
+      "Sulfate": 408.8559023762276,
+      "Conductivity": 616.1213402260436,
+      "Organic_carbon": 8.974388438166613,
+      "Trihalomethanes": 59.70801704823395,
+      "Turbidity": 4.123239478994038
+    },
+    "random_forest_probability_at_training_time": 0.5002885820606405
+  },
+  {
+    "id": "with_missing_value",
+    "row_id": 1619,
+    "actual_label": 1,
+    "actual_label_name": "Potable",
+    "split": "test",
+    "values": {
+      "ph": 6.9623245949195365,
+      "Hardness": 205.18301983822863,
+      "Solids": 35229.07700167067,
+      "Chloramines": 5.088710485880798,
+      "Sulfate": 254.72993196834415,
+      "Conductivity": 360.0589598270384,
+      "Organic_carbon": 13.61755977824788,
+      "Trihalomethanes": null,
+      "Turbidity": 4.526768327029911
+    },
+    "random_forest_probability_at_training_time": 0.8612985739750447
+  },
+  {
+    "id": "misclassified_example",
+    "row_id": 2756,
+    "actual_label": 1,
+    "actual_label_name": "Potable",
+    "split": "test",
+    "values": {
+      "ph": 5.782079033854955,
+      "Hardness": 200.4047947221296,
+      "Solids": 25366.120686890383,
+      "Chloramines": 9.270066162696256,
+      "Sulfate": null,
+      "Conductivity": 525.5329651390581,
+      "Organic_carbon": 10.675517529189335,
+      "Trihalomethanes": 54.08109391932219,
+      "Turbidity": 5.059361568255062
+    },
+    "random_forest_probability_at_training_time": 0.18997189934535144
+  }
+]
