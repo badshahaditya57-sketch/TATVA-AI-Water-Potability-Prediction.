@@ -72,7 +72,7 @@ V.studio=async el=>{const R=SCHEMA.reference;let base={};
  $("#rs").onclick=()=>{set(base);$("#out").innerHTML="";toast("Reset to last loaded values")};$("#cl").onclick=()=>{set({});$("#out").innerHTML=""};
  $("#go").onclick=async()=>{const body={};SCHEMA.features.forEach(c=>body[c]=$("#i_"+c).value.trim());const b=$("#go");b.disabled=true;b.textContent="Analyzing…";
   SCHEMA.features.forEach(c=>{$("#i_"+c).classList.remove("bad");$("#e_"+c).textContent=""});
-  try{const r=await api("/api/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});LAST=r;$("#out").innerHTML=result(r);$("#out").scrollIntoView({behavior:"smooth"});$("#dl").onclick=()=>dl(`TATVA-AI-report-${r.id}-${r.fingerprint}.html`,report(r),"text/html");toast("Analysis complete")}
+  try{const r=await api("/api/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});LAST=r;$("#out").innerHTML=result(r);$("#out").scrollIntoView({behavior:"smooth"});$("#dl").onclick=()=>{window.open(`/api/report/${r.id}.pdf`,"_blank")};toast("Analysis complete")}
   catch(e){if(e.errors){Object.entries(e.errors).forEach(([c,m])=>{if(c=="_")toast(m,1);else{$("#i_"+c).classList.add("bad");$("#e_"+c).textContent=m}});toast("Please fix the highlighted fields",1)}else toast(e.error,1)}
   b.disabled=false;b.textContent="Analyze Water"}};
 const why=r=>{const c=Object.entries(r.contributions).filter(x=>x[1]!==0).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));return`<div class="card"><h2>WHY DID TATVA AI PREDICT THIS?</h2><small>Each bar shows how much the ${H(r.selected_name)} score for “Potable” changes when that one measurement is replaced by the typical (training-median) value. Right = pushed toward Potable, left = toward Non-potable.</small>${bars(c.map(([k,v])=>({l:SCHEMA.reference[k].label,v})),{signed:1,fmt:x=>(x>=0?"+":"")+f(x,3)})}<div class="note">This describes what the <i>model</i> responded to for this sample — it is not a cause of water being safe or unsafe, and effects of correlated features are not separated.</div></div>`};
@@ -109,7 +109,7 @@ V.analytics=async el=>{const a=await api("/api/analytics"),C=a.corr;const col=v=
 
 V.reports=async el=>{const h=(await api("/api/history")).history;
  el.innerHTML=`<div class="card"><h2>Analysis reports</h2>${h.length?`<div class="sc"><table><tr><th>#</th><th>Time</th><th>Fingerprint</th><th>Model</th><th>Prediction</th><th>Score</th><th></th></tr>${h.map((x,i)=>`<tr><td>${x.id}</td><td>${x.time}</td><td>${x.fingerprint}</td><td>${H(x.selected_name)}</td><td>${x.result.label?"Potable":"Non-potable"}</td><td>${pc(x.result.probability)}</td><td><button class="btn" data-i="${i}">Download report</button></td></tr>`).join("")}</table></div>`:`<div class="empty">No reports yet — each analysis from the <a href="#studio" style="color:var(--c1)">Water Testing Studio</a> appears here.</div>`}</div>${DISC}`;
- el.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const r=h[b.dataset.i];dl(`TATVA-AI-report-${r.id}-${r.fingerprint}.html`,report(r),"text/html")})};
+ el.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const r=h[b.dataset.i];window.open(`/api/report/${r.id}.pdf`,"_blank")})};
 
 V.about=async el=>{const m=await api("/api/models"),d=m.dataset;
  el.innerHTML=`<div class="card"><h1 style="font-size:26px">TATVA AI</h1><p class="mu">An Intelligent and Explainable Machine Learning Framework for Water Potability Prediction.<br><b style="color:var(--c1)">Understand Your Water. Decode Its Quality.</b></p></div>
