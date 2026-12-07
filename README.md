@@ -7,7 +7,6 @@
 TATVA AI is an educational web application that uses supervised machine-learning models to estimate water potability from nine measured water-quality parameters. It combines model comparison, single-sample prediction, explainability, dataset analytics and CSV batch analysis in one interface.
 
 **Live application:** https://tatva-ai-hb4u.onrender.com/  
-**Source repository:** https://github.com/badshahaditya57-sketch/TATVA-AI-Water-Potability-Prediction.
 
 ---
 
